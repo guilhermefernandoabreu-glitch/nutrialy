@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+
+  /* Azul Nutrialy */
+  --color-navy-950: #061a33;
+  --color-navy-900: #08203e;
+  --color-navy-800: #0a2b54;
+  --color-navy-700: #0f3d75;
+  --color-navy-600: #1e56a0;
+  --color-navy-500: #3a74c4;
+  --color-navy-200: #bfd6f6;
+  --color-navy-100: #dbeafe;
+  --color-navy-50: #f0f6ff;
+
+  /* Vermelho Nutrialy (logo) */
+  --color-ruby-700: #a30000;
+  --color-ruby-600: #d20000;
+  --color-ruby-500: #e8262b;
+  --color-ruby-100: #fde2e2;
+  --color-ruby-50: #fff3f3;
+
+  /* Ação / conversão – usa o vermelho da marca Nutrialy (antigo verde) */
+  --color-leaf-700: #a30000;
+  --color-leaf-600: #d20000;
+  --color-leaf-500: #e8262b;
+  --color-leaf-400: #ef5350;
+  --color-leaf-300: #f59a9a;
+  --color-leaf-200: #fbc4c4;
+  --color-leaf-100: #fde2e2;
+
+  /* Creme / Soja (paleta clássica do site) */
+  --color-soy-50: #fdfaf3;
+  --color-soy-100: #fbf5ea;
+  --color-soy-200: #f2e6cf;
+  --color-soy-300: #e2cba0;
+  --color-soy-400: #d2b88a;
+  --color-soy-500: #dfac34;
+
+  --shadow-brand: 0 12px 32px -12px rgba(15, 61, 117, 0.28);
+  --shadow-brand-lg: 0 30px 60px -20px rgba(15, 61, 117, 0.45);
+  --shadow-glow: 0 8px 20px -8px rgba(210, 0, 0, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+}
+
+body {
+  margin: 0;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display { font-family: var(--font-display); }
+
+a, button, [role="button"], [role="tab"] {
+  cursor: pointer;
+}
+
+/* ---------- Animações de Alta Performance ---------- */
+@keyframes float1 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(0.5deg); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(-0.8deg); }
+}
+@keyframes float3 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.4deg); }
+}
+.animate-float-1 { animation: float1 5s ease-in-out infinite; }
+.animate-float-2 { animation: float2 6.5s ease-in-out 1s infinite; }
+.animate-float-3 { animation: float3 7.5s ease-in-out 2s infinite; }
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes spinSlowReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.animate-spin-slow { animation: spinSlow 35s linear infinite; }
+.animate-spin-slow-reverse { animation: spinSlowReverse 45s linear infinite; }
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+.animate-shimmer {
+  animation: shimmer 3s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.08); }
+}
+.animate-pulse-glow { animation: pulseGlow 4s ease-in-out infinite; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px) } to { opacity: 1; transform: none } }
+.animate-fade-up { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes pop { from { opacity: 0; transform: scale(.94) translateY(10px) } to { opacity: 1; transform: none } }
+.animate-pop { animation: pop .3s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.animate-marquee { animation: marquee 35s linear infinite; }
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(30,86,160,.5) }
+  100% { box-shadow: 0 0 0 16px rgba(30,86,160,0) }
+}
+.animate-ring { animation: pulseRing 2s ease-out infinite; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Texturas ---------- */
+.bg-dots {
+  background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.bg-dots-navy {
+  background-image: radial-gradient(rgba(15,61,117,.10) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.text-gradient-brand {
+  background: linear-gradient(90deg, #ffffff 0%, #bfd6f6 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Sublinhado vermelho da marca */
+.brand-underline { position: relative; white-space: nowrap; }
+.brand-underline::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -.08em; height: .14em;
+  background: linear-gradient(90deg, #d20000, #e8262b); border-radius: 999px;
+  transform-origin: left; animation: grow 1s .6s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+
+/* ---------- Form ---------- */
+.field {
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 0.8rem 1rem;
+  font-size: 0.92rem;
+  color: #0f172a;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.field:hover { border-color: #bfd6f6; }
+.field:focus {
+  background: #fff;
+  border-color: #1e56a0;
+  box-shadow: 0 0 0 4px rgba(30, 86, 160, .14);
+}
+
+/* scrollbar oculta nas tabs mobile */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
