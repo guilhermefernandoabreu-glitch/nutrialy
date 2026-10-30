@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Wheat, Droplets, Bean, Beef, Check, Sparkles, FileText, CheckCircle2 } from 'lucide-react'
-import { FARINHAS, SABORES, GRAOS } from '../data.js'
-import { SectionTitle, btnGreen, SpotlightCard, springPhysics } from './ui.jsx'
+import { ArrowRight, Wheat, Droplets, Bean, Beef } from 'lucide-react'
+import { FARINHAS, GRAOS } from '../data.js'
 
 const TABS = [
   { id: 'farinhas', label: 'Farinhas de Soja', short: 'Farinhas', icon: Wheat, count: 6 },
@@ -47,16 +46,16 @@ export default function Produtos({ onQuote }) {
   return (
     <section id="produtos" className="bg-white py-20 border-t border-slate-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 className="mb-10 max-w-2xl font-display text-3xl font-semibold leading-tight text-navy-800 sm:text-4xl">
+        <h2 className="mb-8 sm:mb-10 max-w-2xl font-display text-3xl font-semibold leading-tight text-navy-800 sm:text-4xl">
           Nossos produtos
         </h2>
 
-        {/* Abas com Animação Fluida (LayoutId) */}
+        {/* Abas responsivas: grade 2x2 no celular (todas visíveis) e linha flexível no desktop */}
         <div className="mb-10">
           <div
             role="tablist"
             aria-label="Linhas de produto"
-            className="no-scrollbar flex gap-2 overflow-x-auto"
+            className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-2"
           >
             {TABS.map((t) => {
               const on = tab === t.id
@@ -67,8 +66,8 @@ export default function Produtos({ onQuote }) {
                   role="tab"
                   aria-selected={on}
                   onClick={() => setTab(t.id)}
-                  className={`shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 cursor-pointer ${
-                    on ? 'bg-navy-700 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  className={`rounded-full px-3 py-2.5 text-center text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 sm:px-5 sm:text-sm cursor-pointer ${
+                    on ? 'bg-navy-700 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-navy-800'
                   }`}
                 >
                   {t.label}
