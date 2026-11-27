@@ -44,7 +44,7 @@ export default function Produtos({ onQuote }) {
   const [tab, setTab] = useState('farinhas')
 
   return (
-    <section id="produtos" className="bg-white py-20 border-t border-slate-200">
+    <section id="produtos" className="bg-agro-25 py-20 border-t border-agro-100">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <h2 className="mb-8 sm:mb-10 max-w-2xl font-display text-3xl font-semibold leading-tight text-navy-800 sm:text-4xl">
           Nossos produtos
@@ -116,7 +116,7 @@ export default function Produtos({ onQuote }) {
             {tab === 'animal' && (
               <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                 <ProductCard
-                  p={{ name: 'Soja para Nutrição Animal', img: '/img/seg_animal.jpg' }}
+                  p={{ name: 'Soja para Nutrição Animal', img: '/img/seg_animal_sem_vacas.jpg' }}
                   i={0}
                   onQuote={(n) => onQuote(n, 'Nutrição Animal')}
                 />
@@ -128,3 +128,4 @@ export default function Produtos({ onQuote }) {
     </section>
   )
 }
+

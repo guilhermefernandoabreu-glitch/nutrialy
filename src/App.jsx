@@ -9,12 +9,13 @@ import Receitas from './components/Receitas.jsx'
 import Faq from './components/Faq.jsx'
 import Cotacao from './components/Cotacao.jsx'
 import Footer from './components/Footer.jsx'
+import { Institucional, Parceria, ASoja, NutricaoAnimal, Sustentabilidade } from './components/MenuSecoes.jsx'
 import { CONTACT, waLink } from './data.js'
 
 export default function App() {
-  // "Cotar" nos produtos abre o WhatsApp já com o nome do produto
+  // "Cotar" nos produtos abre o WhatsApp jÃ¡ com o nome do produto
   const onQuote = (product) => {
-    window.open(waLink(`Olá, gostaria de uma cotação de: ${product}.`), '_blank', 'noopener')
+    window.open(waLink(`OlÃ¡, gostaria de uma cotaÃ§Ã£o de: ${product}.`), '_blank', 'noopener')
   }
 
   return (
@@ -28,6 +29,11 @@ export default function App() {
         <Sobre />
         <Receitas />
         <Faq />
+        <Institucional />
+        <Parceria />
+        <ASoja />
+        <NutricaoAnimal />
+        <Sustentabilidade />
         <Cotacao />
       </main>
       <Footer />
@@ -45,3 +51,8 @@ export default function App() {
     </>
   )
 }
+
+
+
+
+

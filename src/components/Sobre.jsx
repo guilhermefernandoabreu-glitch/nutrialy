@@ -1,6 +1,6 @@
 export default function Sobre() {
   return (
-    <section id="sobre" className="bg-white py-20 sm:py-24 border-t border-slate-200">
+    <section id="sobre" className="bg-agro-25 py-20 sm:py-24 border-t border-agro-100">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid items-start gap-12 lg:grid-cols-12">
           {/* Coluna da Imagem e Destaques */}

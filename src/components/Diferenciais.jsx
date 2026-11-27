@@ -3,7 +3,7 @@ import { ICONS } from './ui.jsx'
 
 export default function Diferenciais() {
   return (
-    <section id="diferenciais" className="bg-white py-20 border-t border-slate-200">
+    <section id="diferenciais" className="bg-agro-50 py-20 border-t border-agro-100">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <h2 className="max-w-2xl font-display text-3xl font-semibold leading-tight text-navy-700 sm:text-4xl">
           Qualidade que a indústria pode contar
@@ -15,7 +15,7 @@ export default function Diferenciais() {
             return (
               <div
                 key={d.title}
-                className="group cursor-pointer rounded-2xl border border-slate-200/80 bg-slate-50 p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-navy-700 hover:bg-navy-700 hover:shadow-brand"
+                className="group cursor-pointer rounded-2xl border border-agro-200/80 bg-white/90 p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-navy-700 hover:bg-navy-700 hover:shadow-brand"
               >
                 <span className="grid h-12 w-12 place-items-center rounded-xl bg-navy-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-leaf-600 group-hover:shadow-glow">
                   <I className="h-6 w-6 text-white" strokeWidth={1.75} />

@@ -4,7 +4,7 @@ import { CONTACT } from '../data.js'
 
 export default function Cotacao() {
   return (
-    <section id="cotacao" className="bg-slate-50 py-20 sm:py-24 border-t border-slate-200">
+    <section id="cotacao" className="bg-agro-50 py-20 sm:py-24 border-t border-agro-100">
       <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
         <h2 className="font-display text-3xl font-semibold leading-tight text-navy-700 sm:text-4xl">
           Solicite sua cotação

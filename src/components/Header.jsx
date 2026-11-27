@@ -58,7 +58,7 @@ export default function Header() {
   const [activeHref, setActiveHref] = useState('')
 
   useEffect(() => {
-    const sectionIds = NAV.map((n) => n.href.replace('#', ''))
+    const sectionIds = NAV.filter((n) => !n.external).map((n) => n.href.replace('#', ''))
     const handleScroll = () => {
       const scrollPos = window.scrollY + 140
       if (window.scrollY < 200) {
@@ -79,14 +79,18 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const handleNavClick = (e, href) => {
+  const handleNavClick = (e, href, external = false) => {
+    if (external) {
+      setOpen(false)
+      return
+    }
     setActiveHref(href === '#top' ? '' : href)
     setOpen(false)
     smoothScrollTo(href, e)
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-navy-600 bg-white/95 backdrop-blur transition-shadow duration-300">
+    <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-navy-600 bg-agro-10 backdrop-blur transition-shadow duration-300">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <a
           href="#top"
@@ -97,15 +101,17 @@ export default function Header() {
           <img src={logo} alt="Nutrialy" className="h-11 w-auto sm:h-12" />
         </a>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Navegação principal">
+        <nav className="hidden items-center gap-4 xl:flex" aria-label="Navegação principal">
           {NAV.map((n) => {
             const isActive = activeHref === n.href
             return (
               <a
                 key={n.href}
                 href={n.href}
-                onClick={(e) => handleNavClick(e, n.href)}
-                className={`group relative py-1 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
+                target={n.external ? '_blank' : undefined}
+                rel={n.external ? 'noreferrer' : undefined}
+                onClick={(e) => handleNavClick(e, n.href, n.external)}
+                className={`group relative py-1 text-[13px] font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
                   isActive ? 'text-leaf-600' : 'text-navy-700 hover:text-leaf-600'
                 }`}
               >
@@ -136,7 +142,7 @@ export default function Header() {
           </a>
           <button
             id="menu-toggle"
-            className="grid h-10 w-10 place-items-center rounded-full text-slate-700 transition-colors hover:bg-slate-100 lg:hidden cursor-pointer"
+            className="grid h-10 w-10 place-items-center rounded-full text-slate-700 transition-colors hover:bg-slate-100 xl:hidden cursor-pointer"
             onClick={() => setOpen(!open)}
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={open}
@@ -153,14 +159,16 @@ export default function Header() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-slate-200 bg-white lg:hidden"
+            className="overflow-hidden border-t border-agro-100 bg-agro-10 xl:hidden"
           >
             <div className="px-4 py-3">
               {NAV.map((n) => (
                 <a
                   key={n.href}
                   href={n.href}
-                  onClick={(e) => handleNavClick(e, n.href)}
+                  target={n.external ? '_blank' : undefined}
+                  rel={n.external ? 'noreferrer' : undefined}
+                  onClick={(e) => handleNavClick(e, n.href, n.external)}
                   className={`block py-3 text-base font-medium transition-colors duration-200 ${
                     activeHref === n.href ? 'text-leaf-600 font-semibold' : 'text-slate-700 hover:text-leaf-600'
                   }`}
@@ -175,3 +183,4 @@ export default function Header() {
     </header>
   )
 }
+

@@ -17,7 +17,7 @@ export default function Receitas() {
   }, [sel])
 
   return (
-    <section id="receitas" className="bg-white py-20 sm:py-24 border-t border-slate-200">
+    <section id="receitas" className="bg-agro-50 py-20 sm:py-24 border-t border-agro-100">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div>
           <h2 className="font-display text-3xl font-semibold leading-tight text-navy-700 sm:text-4xl">Receitas</h2>

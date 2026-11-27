@@ -24,7 +24,9 @@ export default function Footer() {
               <li key={n.href}>
                 <a
                   href={n.href}
-                  onClick={(e) => smoothScrollTo(n.href, e)}
+                  target={n.external ? '_blank' : undefined}
+                  rel={n.external ? 'noreferrer' : undefined}
+                  onClick={n.external ? undefined : (e) => smoothScrollTo(n.href, e)}
                   className="inline-block text-navy-200 transition-all duration-200 hover:translate-x-1 hover:text-white"
                 >
                   {n.label}

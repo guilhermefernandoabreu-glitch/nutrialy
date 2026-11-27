@@ -1,16 +1,19 @@
-export const NAV = [
-  { label: 'Diferenciais', href: '#diferenciais' },
-  { label: 'Linha de Produtos', href: '#produtos' },
-  { label: 'Aplicações', href: '#segmentos' },
-  { label: 'A Indústria', href: '#sobre' },
-  { label: 'Receitas', href: '#receitas' },
-]
-
 export const WHATSAPP_NUMBER = '5534992327413'
 
 /** Link do WhatsApp com mensagem pré-preenchida */
 export const waLink = (text = 'Olá, gostaria de uma cotação Nutrialy.') =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
+
+export const NAV = [
+  { label: 'Parceria', href: '#parceria' },
+  { label: 'Institucional', href: '#institucional' },
+  { label: 'A Soja', href: '#a-soja' },
+  { label: 'Nutrição Animal', href: '#nutricao-animal' },
+  { label: 'Produtos', href: '#produtos' },
+  { label: 'Sustentabilidade', href: '#sustentabilidade' },
+  { label: 'Contato', href: '#cotacao' },
+  { label: 'Trabalhe conosco', href: waLink('Olá, gostaria de informações sobre vagas na Nutrialy (Trabalhe Conosco).'), external: true },
+]
 
 export const CONTACT = {
   phone: '(34) 9 9232-7413',
@@ -59,7 +62,7 @@ export const SEGMENTOS = [
   { icon: 'Wheat', img: '/img/seg_bakery.jpg', title: 'Indústrias de Panificação e Massas', text: 'Melhoradores naturais de massa, clareamento de miolo, estabilidade e enriquecimento proteico.' },
   { icon: 'FlaskConical', img: '/img/seg_beverages.jpg', title: 'Indústrias Alimentícias e de Bebidas', text: 'Insumos micronizados (até 80 mesh) com alta solubilidade para bebidas vegetais, shakes e alimentos funcionais.' },
   { icon: 'Store', img: '/img/seg_retail.jpg', title: 'Distribuidores, Empórios e Varejo', text: 'Linha completa de extratos saborizados (com e sem açúcar), Kinako, soja preta e grãos selecionados.' },
-  { icon: 'Beef', img: '/img/seg_animal.jpg', title: 'Fábricas de Ração e Nutrição Animal', text: 'Fornecimento em volume com padrão rigoroso de qualidade nutricional.' },
+  { icon: 'Beef', img: '/img/seg_animal_sem_vacas.jpg', title: 'Fábricas de Ração e Nutrição Animal', text: 'Fornecimento em volume com padrão rigoroso de qualidade nutricional.' },
 ]
 
 export const PROCESSO = [
@@ -112,3 +115,8 @@ export const FAQ = [
 ]
 
 export const TICKER = ['Farinha de Soja Ativa', 'Farinha de Soja Inativa', 'Farinha Especial 80 Mesh', 'Kinako', 'Farinha de Soja Preta', 'Fibra de Soja', 'Extrato de Soja Natural', '15 Sabores de Extrato', 'Soja em Grãos', 'Soja Sem Casca e Partida', 'Soja Preta em Grãos', 'Nutrição Animal']
+
+
+
+
+

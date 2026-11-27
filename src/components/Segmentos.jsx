@@ -3,7 +3,7 @@ import { smoothScrollTo } from './Header.jsx'
 
 export default function Segmentos() {
   return (
-    <section id="segmentos" className="bg-slate-50 py-20 border-t border-slate-200">
+    <section id="segmentos" className="bg-agro-50 py-20 border-t border-agro-100">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <h2 className="max-w-2xl font-display text-3xl font-semibold leading-tight text-navy-800 sm:text-4xl">
           Para quem fornecemos

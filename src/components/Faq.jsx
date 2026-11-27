@@ -7,7 +7,7 @@ export default function Faq() {
   const [open, setOpen] = useState(0)
 
   return (
-    <section id="faq" className="bg-slate-50 py-20 sm:py-24 border-t border-slate-200">
+    <section id="faq" className="bg-agro-25 py-20 sm:py-24 border-t border-agro-100">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <h2 className="text-center font-display text-3xl font-semibold leading-tight text-navy-700 sm:text-4xl">
           Perguntas frequentes
