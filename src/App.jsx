@@ -9,7 +9,7 @@ import Receitas from './components/Receitas.jsx'
 import Faq from './components/Faq.jsx'
 import Cotacao from './components/Cotacao.jsx'
 import Footer from './components/Footer.jsx'
-import { Institucional, Parceria, ASoja, NutricaoAnimal, Sustentabilidade } from './components/MenuSecoes.jsx'
+import { Institucional, Parceria, ASoja, NutricaoAnimal } from './components/MenuSecoes.jsx'
 import { CONTACT, waLink } from './data.js'
 
 export default function App() {
@@ -33,7 +33,6 @@ export default function App() {
         <Parceria />
         <ASoja />
         <NutricaoAnimal />
-        <Sustentabilidade />
         <Cotacao />
       </main>
       <Footer />

@@ -1,11 +1,15 @@
 import { useState, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import slideLavoura from '../assets/03_lavoura.jpg.jpeg'
+import slideIngredientes from '../assets/04_ingredientes.jpg.jpeg'
+import slideArmazem from '../assets/Armazém Industrial de Sacos Brancos.png'
+import slideLeitoes from '../assets/Leitões numa pocilga moderna.png'
 
 const SLIDES = [
-  { image: '/img/hero_soy_field.jpg', caption: 'Da lavoura à indústria' },
-  { image: '/img/soy_flour_studio.jpg', caption: 'Farinha micronizada 80 mesh' },
-  { image: '/img/sobre_historia.jpg', caption: 'Processo com laudo por lote' },
-  { image: '/img/seg_animal_sem_vacas.jpg', caption: 'Indústria, panificação e nutrição animal' },
+  { image: slideLavoura, caption: 'Lavoura de soja selecionada' },
+  { image: slideIngredientes, caption: 'Farinhas e extratos de soja micronizados' },
+  { image: slideArmazem, caption: 'Armazém industrial Nutrialy' },
+  { image: slideLeitoes, caption: 'Nutrição animal de alta performance' },
 ]
 
 export default function Hero() {

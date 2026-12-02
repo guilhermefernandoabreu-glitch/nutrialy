@@ -1,19 +1,21 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import {
-  Heart, Ribbon, Bone, Activity, Target, Eye, Gem, MapPin, ShieldCheck, Recycle, Sprout, Check,
-  ArrowUpRight, PawPrint, Download, Handshake, Quote, Sparkles,
+  Target, Eye, Gem, MapPin, ShieldCheck, Check,
+  ArrowUpRight, PawPrint,
 } from 'lucide-react'
 import { Eyebrow } from './ui.jsx'
 import {
-  INFO, INSTITUCIONAL, INST_TABS, PARCERIA, SOJA, ANIMAL, SUSTENTA, SUSTENTA_CTA, SUSTENTA_END,
+  INFO, INSTITUCIONAL, INST_TABS, PARCERIA, SOJA, ANIMAL,
 } from '../content.js'
+import leitoesImg from '../assets/Leitões numa pocilga moderna.png'
+
+const ANIMAL_IMGS = ['/img/animal_preruminantes.jpg', leitoesImg, '/img/animal_pet.jpg']
 
 const EASE = [0.22, 1, 0.36, 1]
-const ICON = { Heart, Ribbon, Bone, Activity, Target, Eye, Gem, MapPin }
+const ICON = { Target, Eye, Gem, MapPin }
 const sentences = (t) => t.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])/)
 
-const BTN = 'group inline-flex items-center justify-center gap-2 rounded-full bg-leaf-600 px-8 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-leaf-700 hover:shadow-glow cursor-pointer'
 const WRAP = 'relative mx-auto max-w-7xl px-4 sm:px-6'
 
 function Reveal({ children, delay = 0, className = '', x = 0, y = 30 }) {
@@ -104,9 +106,6 @@ export function Institucional() {
                 {s}
               </motion.li>
             ))}
-            <li>
-              <a href={INFO.catalogo} className={`${BTN} mt-2`}><Download className="h-4 w-4" /> Downloads: Catálogo Nutrição Humana</a>
-            </li>
           </ol>
         </div>
 
@@ -157,28 +156,16 @@ export function Parceria() {
       <div className="absolute -left-40 top-0 -z-10 h-96 w-96 animate-pulse-glow rounded-full bg-navy-600/40 blur-3xl" />
       <div className="absolute -right-40 bottom-0 -z-10 h-96 w-96 animate-pulse-glow rounded-full bg-leaf-600/25 blur-3xl" />
       <div className={WRAP}>
-        <Head eyebrow="Grupo Junco" title="Parceria" light />
-        <div className="grid items-stretch gap-6 lg:grid-cols-2">
-          <Reveal className="relative rounded-[2rem] bg-white/[0.06] p-8 ring-1 ring-white/15 backdrop-blur-md sm:p-10">
-            <Quote className="absolute right-8 top-8 h-14 w-14 text-white/10" />
-            <Handshake className="h-11 w-11 text-leaf-400" />
-            <p className="mt-6 text-lg leading-relaxed text-navy-50">{PARCERIA.text}</p>
-          </Reveal>
-
-          <div className="flex flex-col gap-6">
-            <Reveal delay={0.1} className="group relative h-56 overflow-hidden rounded-[2rem] ring-1 ring-white/15 sm:h-64">
-              <img src="/img/hero_soy_field.jpg" alt="Plantação de soja" loading="lazy" className="h-full w-full object-cover object-center transition-transform duration-[1500ms] group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent" />
-            </Reveal>
-            <Reveal delay={0.18} className="rounded-[2rem] bg-gradient-to-br from-leaf-600 to-leaf-700 p-7 shadow-glow">
-              <div className="flex items-center gap-3">
-                <ShieldCheck className="h-9 w-9 shrink-0" />
-                <h3 className="font-display text-2xl font-bold">{PARCERIA.certTitle}</h3>
-              </div>
-              {PARCERIA.certText.map((t) => <p key={t.slice(0, 20)} className="mt-3 text-sm leading-relaxed text-white/90">{t}</p>)}
-            </Reveal>
+        <Head eyebrow="Certificação" title={PARCERIA.certTitle} light />
+        <Reveal className="rounded-[2rem] bg-gradient-to-br from-leaf-600 to-leaf-700 p-7 shadow-glow sm:p-10">
+          <div className="flex items-center gap-3">
+            <ShieldCheck className="h-9 w-9 shrink-0" />
+            <h3 className="font-display text-2xl font-bold">{PARCERIA.certTitle}</h3>
           </div>
-        </div>
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            {PARCERIA.certText.map((t) => <p key={t.slice(0, 20)} className="text-base leading-relaxed text-white/90">{t}</p>)}
+          </div>
+        </Reveal>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PARCERIA.certs.map((c, i) => (
@@ -196,10 +183,6 @@ export function Parceria() {
 }
 /* =================================================================== A Soja */
 export function ASoja() {
-  const [tab, setTab] = useState(SOJA.tabs[0].id)
-  const cur = SOJA.tabs.find((t) => t.id === tab)
-  const stat = { cancer: '50%', colesterol: '30%' }[tab]
-  const intro = [sentences(SOJA.intro[0]), SOJA.intro[1], SOJA.intro[2]]
   return (
     <section id="a-soja" className="relative border-t border-agro-100 bg-agro-50 py-20 sm:py-28">
       <div className={WRAP}>
@@ -211,45 +194,6 @@ export function ASoja() {
         </Reveal>
         <Reveal className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <p className="font-display text-2xl font-semibold leading-snug text-navy-900 sm:text-3xl">“{SOJA.lead}”</p>
-        </Reveal>
-
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <div className="space-y-5">
-            <Reveal><p className="font-display text-2xl font-bold text-leaf-600">{SOJA.slogan}</p></Reveal>
-            {intro[0].map((s, i) => <Reveal key={i} delay={i * 0.05}><p className="border-l-4 border-navy-200 pl-5 text-lg leading-relaxed text-slate-700">{s}</p></Reveal>)}
-            <Reveal><p className="text-slate-600">{intro[1]}</p></Reveal>
-            <Reveal><p className="rounded-2xl bg-navy-700 p-5 font-medium text-white">{intro[2]}</p></Reveal>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {SOJA.body.map((b, i) => {
-              const Ic = ICON[b.icon]
-              return (
-                <Reveal key={b.h} delay={i * 0.08}>
-                  <div className="group h-full cursor-pointer rounded-2xl border border-slate-200/80 bg-white p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-navy-700 hover:bg-navy-700 hover:shadow-brand">
-                    <span className="grid h-12 w-12 place-items-center rounded-xl bg-navy-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-leaf-600 group-hover:shadow-glow"><Ic className="h-6 w-6 text-white" /></span>
-                    <h3 className="mt-4 font-display text-xl font-semibold text-navy-900 transition-colors group-hover:text-white">{b.h}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600 transition-colors group-hover:text-navy-100">{b.t}</p>
-                  </div>
-                </Reveal>
-              )
-            })}
-          </div>
-        </div>
-
-        <Reveal className="mt-16 rounded-[2rem] bg-white p-5 shadow-brand sm:p-8">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-slate-500">Conteúdo relacionado</p>
-          <Tabs tabs={SOJA.tabs} value={tab} onChange={setTab} layoutId="soja-tab" />
-          <AnimatePresence mode="wait">
-            <motion.div key={tab} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35 }} className="mt-6 grid items-start gap-6 lg:grid-cols-[auto_1fr]">
-              <div className="rounded-3xl bg-gradient-to-br from-navy-700 to-navy-900 p-8 text-center text-white lg:w-60">
-                {stat ? <p className="font-display text-6xl font-extrabold">{stat}</p> : <Sparkles className="mx-auto h-12 w-12 text-leaf-300" />}
-                <p className="mt-2 font-display text-lg font-semibold">{cur.label}</p>
-              </div>
-              <div className="space-y-4">
-                {cur.text.map((t, i) => <p key={i} className="text-lg leading-relaxed text-slate-700">{t}</p>)}
-              </div>
-            </motion.div>
-          </AnimatePresence>
         </Reveal>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
@@ -266,13 +210,6 @@ export function ASoja() {
 
 /* ========================================================== Nutrição Animal */
 export function NutricaoAnimal() {
-  const [tab, setTab] = useState('nutricao')
-  const animalTabs = [
-    { id: 'nutricao', label: 'Nutrição Animal' },
-    { id: 'uso', label: ANIMAL.usoTitle },
-    { id: 'dieta', label: ANIMAL.dieta },
-  ]
-
   return (
     <section id="nutricao-animal" className="relative border-t border-agro-100 bg-agro-25 py-20 sm:py-28">
       <div className={WRAP}>
@@ -282,131 +219,35 @@ export function NutricaoAnimal() {
         <div className="grid gap-6 lg:grid-cols-3">
           {ANIMAL.categorias.map((cat, idx) => (
             <Reveal key={cat.title} delay={idx * 0.08}>
-              <div className="group flex h-full flex-col rounded-[2rem] border border-agro-200/80 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-navy-700 hover:shadow-brand">
-                <div className="flex items-center gap-3.5">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-navy-700 text-white transition-colors duration-300 group-hover:bg-leaf-600">
-                    <PawPrint className="h-6 w-6" />
-                  </span>
-                  <h3 className="font-display text-xl font-bold text-navy-900">{cat.title}</h3>
+              <div className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-agro-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-navy-700 hover:shadow-brand">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                  <img
+                    src={ANIMAL_IMGS[idx]}
+                    alt={cat.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
                 </div>
-                <ul className="mt-6 space-y-3 border-t border-slate-100 pt-5">
-                  {cat.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-leaf-600" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="flex flex-1 flex-col p-7">
+                  <div className="flex items-center gap-3.5">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-navy-700 text-white transition-colors duration-300 group-hover:bg-leaf-600">
+                      <PawPrint className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-xl font-bold text-navy-900">{cat.title}</h3>
+                  </div>
+                  <ul className="mt-5 space-y-3 border-t border-slate-100 pt-5">
+                    {cat.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700">
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-leaf-600" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </Reveal>
           ))}
         </div>
-
-        {/* Conteúdo relacionado: Possibilidade de Uso e Soluções de Dieta */}
-        <Reveal className="mt-14 rounded-[2rem] border border-agro-200/80 bg-white p-6 shadow-brand sm:p-8">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-slate-500">Conteúdo relacionado</p>
-          <Tabs
-            tabs={animalTabs.slice(1)}
-            value={tab === 'nutricao' ? 'uso' : tab}
-            onChange={setTab}
-            layoutId="animal-tab"
-          />
-
-          <AnimatePresence mode="wait">
-            {(tab === 'nutricao' || tab === 'uso') ? (
-              <motion.div
-                key="uso"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-                className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-              >
-                {ANIMAL.uso.map((u, i) => (
-                  <div
-                    key={u}
-                    className="group relative flex items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-agro-25 p-5 transition-all duration-300 hover:border-navy-700 hover:bg-navy-700 hover:text-white"
-                  >
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-navy-600 text-xs font-bold text-white transition group-hover:bg-leaf-600">
-                      {i + 1}
-                    </span>
-                    <p className="text-sm font-medium leading-relaxed text-slate-700 transition-colors group-hover:text-white">
-                      {u}
-                    </p>
-                  </div>
-                ))}
-              </motion.div>
-            ) : (
-              <motion.div
-                key="dieta"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-                className="mt-6 grid gap-6 lg:grid-cols-2"
-              >
-                {ANIMAL.dietas.map((d) => (
-                  <div key={d.title} className="overflow-hidden rounded-2xl border border-slate-200">
-                    <div className="bg-navy-800 px-5 py-3.5 text-white">
-                      <h4 className="font-display text-lg font-bold">{d.title}</h4>
-                    </div>
-                    <table className="w-full text-left text-sm">
-                      <thead>
-                        <tr className="border-b border-slate-200 bg-navy-600 text-white">
-                          <th className="px-5 py-2.5 font-semibold">{d.headers[0]}</th>
-                          <th className="border-l border-white/20 px-5 py-2.5 font-semibold">{d.headers[1]}</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-200">
-                        {d.rows.map((row, idx) => (
-                          <tr key={row} className={idx % 2 === 0 ? 'bg-slate-100/80' : 'bg-white'}>
-                            <td className="px-5 py-2.5 font-medium text-slate-800">{row}</td>
-                            <td className="border-l border-slate-200 px-5 py-2.5 text-slate-500">&nbsp;</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </Reveal>
-      </div>
-    </section>
-  )
-}
-
-/* ========================================================= Sustentabilidade */
-export function Sustentabilidade() {
-  return (
-    <section id="sustentabilidade" className="relative isolate overflow-hidden border-t border-agro-100 bg-agro-50 py-20 sm:py-28">
-      <Sprout className="absolute -right-10 top-10 -z-10 h-72 w-72 rotate-12 text-navy-100/60" />
-      <div className={WRAP}>
-        <Head eyebrow="Desenvolvimento sustentável" title="Sustentabilidade" />
-        <div className="grid gap-6 lg:grid-cols-3">
-          <Reveal className="lg:col-span-2">
-            <div className="h-full rounded-[2rem] bg-white p-8 shadow-brand sm:p-12">
-              <Recycle className="h-12 w-12 text-leaf-600" />
-              <p className="mt-6 font-display text-2xl font-semibold leading-snug text-navy-900 sm:text-3xl">{SUSTENTA[0]}</p>
-              <p className="mt-5 text-lg leading-relaxed text-slate-600">{SUSTENTA[1]}</p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <a href="#cotacao" className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[2rem] bg-gradient-to-br from-leaf-600 to-leaf-700 p-8 text-white shadow-glow transition-transform duration-500 hover:-translate-y-1.5">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.25em] text-white/80">Acesse o link:</p>
-                <p className="mt-3 font-display text-3xl font-bold">Contato / Sugestões</p>
-                <p className="mt-3 text-white/90">{SUSTENTA_CTA}</p>
-              </div>
-              <span className="mt-8 grid h-14 w-14 place-items-center self-end rounded-full bg-white text-leaf-600 transition-transform duration-500 group-hover:rotate-45"><ArrowUpRight className="h-6 w-6" /></span>
-            </a>
-          </Reveal>
-        </div>
-        <Reveal className="relative mt-6 overflow-hidden rounded-[2rem] bg-navy-900 p-8 text-white sm:p-12">
-          <Quote className="relative h-10 w-10 text-leaf-400" />
-          <p className="relative mt-4 max-w-4xl font-display text-xl font-medium leading-relaxed sm:text-2xl">{SUSTENTA_END}</p>
-        </Reveal>
       </div>
     </section>
   )

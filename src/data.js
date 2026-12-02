@@ -10,7 +10,6 @@ export const NAV = [
   { label: 'A Soja', href: '#a-soja' },
   { label: 'Nutrição Animal', href: '#nutricao-animal' },
   { label: 'Produtos', href: '#produtos' },
-  { label: 'Sustentabilidade', href: '#sustentabilidade' },
   { label: 'Contato', href: '#cotacao' },
   { label: 'Trabalhe conosco', href: waLink('Olá, gostaria de informações sobre vagas na Nutrialy (Trabalhe Conosco).'), external: true },
 ]

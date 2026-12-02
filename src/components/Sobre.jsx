@@ -1,3 +1,5 @@
+import fachadaImg from '../assets/01_fachada.jpg.jpeg'
+
 export default function Sobre() {
   return (
     <section id="sobre" className="bg-agro-25 py-20 sm:py-24 border-t border-agro-100">
@@ -7,8 +9,8 @@ export default function Sobre() {
           <div className="lg:col-span-5">
             <div className="group cursor-pointer overflow-hidden rounded-2xl bg-slate-100 shadow-sm transition-shadow duration-500 hover:shadow-brand">
               <img
-                src="/img/sobre_historia.jpg"
-                alt="Tradição agroindustrial e beneficiamento de soja da Nutrialy em Uberlândia - MG"
+                src={fachadaImg}
+                alt="Fachada da indústria Nutrialy em Uberlândia - MG"
                 loading="lazy"
                 className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
