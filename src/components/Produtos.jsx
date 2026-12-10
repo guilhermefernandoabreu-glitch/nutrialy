@@ -50,7 +50,7 @@ export default function Produtos({ onQuote }) {
           Nossos produtos
         </h2>
 
-        {/* Abas responsivas: grade 2x2 no celular (todas visíveis) e linha flexível no desktop */}
+        {/* Abas responsivas: grade 2x2 no celular (todas visíveis) e linha flexível no desktop *****/}
         <div className="mb-10">
           <div
             role="tablist"
@@ -66,9 +66,8 @@ export default function Produtos({ onQuote }) {
                   role="tab"
                   aria-selected={on}
                   onClick={() => setTab(t.id)}
-                  className={`rounded-full px-3 py-2.5 text-center text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 sm:px-5 sm:text-sm cursor-pointer ${
-                    on ? 'bg-navy-700 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-navy-800'
-                  }`}
+                  className={`rounded-full px-3 py-2.5 text-center text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 sm:px-5 sm:text-sm cursor-pointer ${on ? 'bg-navy-700 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-navy-800'
+                    }`}
                 >
                   {t.label}
                 </button>
