@@ -38,8 +38,8 @@ export const HERO = {
 }
 
 export const TICKER = [
-  'Soja em grãos', 'Extrato de Soja', 'Farinha de Soja', 'Nutrição Animal',
-  'Kinako', 'Soja Preta', 'Fibra de Soja', 'Produto não transgênico',
+  'Soja em grãos', 'Extrato de Soja', 'Farinha de Soja', 'Nutrição Humana', 'Nutrição Animal',
+  'Kinako', 'Fibra de Soja', 'Produto não transgênico',
 ]
 
 export const INSTITUCIONAL = [
@@ -116,6 +116,38 @@ export const SOJA = {
     { id: 'sabor', label: 'Sabor e Saúde', text: [
       'Entretanto, um único alimento não impedirá a manifestação de doenças, pois não é só de pão ou de soja que vive o homem. Porém a adição desse "grão sagrado" à dieta, em conjunto com um estilo saudável de vida, promoverá um aumento nas chances de prevenir doenças.',
     ] },
+  ],
+}
+
+export const HUMANA = {
+  categorias: [
+    {
+      title: 'Extrato de Soja Natural',
+      items: [
+        '100% soja, livre de lactose, colesterol, sacarose, caseína e glúten.',
+        'Excelente substituto do leite em vitaminas, shakes e bebidas vegetais.',
+        'Alta solubilidade e dispersibilidade, ideal para consumo diário.',
+        'Produto não transgênico, com tratamento térmico e micronização.',
+      ],
+    },
+    {
+      title: 'Extratos Saborizados',
+      items: [
+        'Disponível em 15 sabores: Morango, Chocolate, Baunilha, Banana, Pêssego e mais.',
+        'Opções com ou sem açúcar para diferentes perfis nutricionais.',
+        'Prático para o preparo de shakes, vitaminas e bebidas funcionais.',
+        'Rico em proteínas vegetais e aminoácidos essenciais.',
+      ],
+    },
+    {
+      title: 'Farinhas de Soja',
+      items: [
+        'Ideal para panificação, pães, bolos, massas, biscoitos e receitas funcionais.',
+        'Farinha Ativa: clareia o miolo do pão, melhora a estabilidade da massa e reduz o tempo de forneamento.',
+        'Farinha Inativa, Especial 80 Mesh e Kinako: enriquecimento proteico e alto teor de fibras.',
+        'Finíssima granulometria e sabor suave para uso doméstico ou industrial.',
+      ],
+    },
   ],
 }
 
@@ -197,9 +229,6 @@ const GRAOS = [
     desc: 'Soja in natura sem casca e partida. É processada a partir de grãos rigorosamente selecionados, submetidos a um tratamento térmico, descascamento, mantendo integralmente as características nutricionais do grão.',
     definicao: 'É um produto que já vem retirada toda casca do grão e em bandas (partidas) para facilitar na culinária e em processos industriais. Produto não transgênico.',
     aplicacao: 'Excelente ingrediente para culinária como, agregar ao feijão, farofas, saladas. Muito usada em barras de cereais por ter um alto valor nutritivo. Com a soja sem casca e partida é fabricado o salgadinho de soja, entre outros.', embalagem: EMB },
-  { id: 'soja-preta-em-graos', name: 'Soja Preta em grãos', img: '/img/p_preta_graos.jpg',
-    desc: 'A soja preta é uma versão “turbinada” da soja tradicional, faz as células absorverem 50% menos gordura, tira a fome, aumenta a disposição e ainda combate a TPM. A casca da soja preta tem um fitoquímico poderoso, a antocianina, tal substância age nos adipócitos (células que armazenam gordura no corpo) ajudando na produção de uma substância que queima a gordura armazenada nessas células. Produto não transgênico.',
-    embalagem: EMB },
 ]
 
 const EXT_DESC =
@@ -239,9 +268,6 @@ const FARINHAS = [
     desc: 'Tem a função de clarear a parte interna (miolo) do pão. Melhora a estabilidade da massa de produtos assados e reduz o tempo de forneamento. Finíssima granulometria, elevada solubilidade, propriedades funcionais e nutricionais que mantém e melhoram a integridade estrutural dos produtos comestíveis.',
     definicao: 'Pó fino de cor creme claro, com umidade inferior a 7%. Produto não transgênico.',
     aplicacao: 'Usada em formulações industriais de produtos assados, pães, bolos, etc.', embalagem: EMB },
-  { id: 'farinha-preta', name: 'Farinha de Soja Preta', img: '/img/p_farinha_preta.jpg',
-    desc: 'A farinha de soja preta é rica em antocianina, substância responsável pela coloração da casca da soja preta, possui poderoso efeito antiobesidade, as isoflavonas contidas na farinha de soja preta, também oferecem ação protetora contra o câncer.',
-    aplicacao: 'O resultado do consumo de farinha de soja preta, proporciona: Emagrecimento, tira a fome, dá mais disposição, evita doenças, previne rugas, combate a TPM e sintomas da menopausa.', embalagem: EMB },
   { id: 'farinha-kinako', name: 'Farinha de Soja Integral Torrada (Kinako)', img: '/img/p_kinako.jpg',
     desc: 'Torrada e micronizada a partir do grão integral (casca, gérmem e todos os nutrientes), mantendo naturalmente o alto teor de proteínas, fibras e os outros benefícios da soja.',
     definicao: 'Pó fino de cor creme escuro, sabor levemente adocicado (lembrando o sabor de amendoim torrado). Produto não transgênico.',

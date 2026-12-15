@@ -2,14 +2,19 @@ import { useState } from 'react'
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import {
   Target, Eye, Gem, MapPin, ShieldCheck, Check,
-  ArrowUpRight, PawPrint,
+  ArrowUpRight, PawPrint, Utensils,
 } from 'lucide-react'
 import { Eyebrow } from './ui.jsx'
 import {
-  INFO, INSTITUCIONAL, INST_TABS, PARCERIA, SOJA, ANIMAL,
+  INFO, INSTITUCIONAL, INST_TABS, PARCERIA, HUMANA, ANIMAL,
 } from '../content.js'
 import leitoesImg from '../assets/Leitões numa pocilga moderna.png'
 
+const HUMANA_IMGS = [
+  '/img/humana_shake_natural.jpg',
+  '/img/humana_shake_saborizado.jpg',
+  '/img/humana_pao_farinha.jpg',
+]
 const ANIMAL_IMGS = ['/img/animal_preruminantes.jpg', leitoesImg, '/img/animal_pet.jpg']
 
 const EASE = [0.22, 1, 0.36, 1]
@@ -149,14 +154,14 @@ export function Institucional() {
   )
 }
 
-/* ================================================================= Parceria */
-export function Parceria() {
+/* ============================================================== Certificados */
+export function Certificados() {
   return (
-    <section id="parceria" className="relative isolate overflow-hidden border-t border-slate-200 bg-navy-950 py-20 text-white sm:py-28">
+    <section id="certificados" className="relative isolate overflow-hidden border-t border-slate-200 bg-navy-950 py-20 text-white sm:py-28">
       <div className="absolute -left-40 top-0 -z-10 h-96 w-96 animate-pulse-glow rounded-full bg-navy-600/40 blur-3xl" />
       <div className="absolute -right-40 bottom-0 -z-10 h-96 w-96 animate-pulse-glow rounded-full bg-leaf-600/25 blur-3xl" />
       <div className={WRAP}>
-        <Head eyebrow="Certificação" title={PARCERIA.certTitle} light />
+        <Head eyebrow="Certificados" title={PARCERIA.certTitle} light />
         <Reveal className="rounded-[2rem] bg-gradient-to-br from-leaf-600 to-leaf-700 p-7 shadow-glow sm:p-10">
           <div className="flex items-center gap-3">
             <ShieldCheck className="h-9 w-9 shrink-0" />
@@ -181,27 +186,45 @@ export function Parceria() {
     </section>
   )
 }
-/* =================================================================== A Soja */
-export function ASoja() {
+
+/* ========================================================== Nutrição Humana */
+export function NutricaoHumana() {
   return (
-    <section id="a-soja" className="relative border-t border-agro-100 bg-agro-50 py-20 sm:py-28">
+    <section id="nutricao-humana" className="relative border-t border-agro-100 bg-agro-50 py-20 sm:py-28">
       <div className={WRAP}>
-        <Head eyebrow="Alimentação natural é... mais saúde!" title="A Soja" />
+        <Head eyebrow="Nutrição Humana" title="Nutrição Humana" />
 
-        {/* destaque com imagem */}
-        <Reveal className="relative overflow-hidden rounded-[2rem] shadow-brand-lg">
-          <ParallaxImg src="/img/soy_flour_studio.jpg" alt="Soja" className="h-80 sm:h-96" />
-        </Reveal>
-        <Reveal className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <p className="font-display text-2xl font-semibold leading-snug text-navy-900 sm:text-3xl">“{SOJA.lead}”</p>
-        </Reveal>
-
-        <div className="mt-12 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-          <Reveal><p className="text-slate-600">{SOJA.outro}</p></Reveal>
-          <Reveal delay={0.1} className="rounded-2xl border border-slate-200 bg-white p-6">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-500">Fontes:</p>
-            <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-slate-500">{SOJA.fontes.map((f) => <li key={f}>{f}</li>)}</ol>
-          </Reveal>
+        <div className="grid gap-6 lg:grid-cols-3">
+          {HUMANA.categorias.map((cat, idx) => (
+            <Reveal key={cat.title} delay={idx * 0.08}>
+              <div className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-agro-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-navy-700 hover:shadow-brand">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                  <img
+                    src={HUMANA_IMGS[idx]}
+                    alt={cat.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-7">
+                  <div className="flex items-center gap-3.5">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-navy-700 text-white transition-colors duration-300 group-hover:bg-leaf-600">
+                      <Utensils className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-xl font-bold text-navy-900">{cat.title}</h3>
+                  </div>
+                  <ul className="mt-5 space-y-3 border-t border-slate-100 pt-5">
+                    {cat.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700">
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-leaf-600" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

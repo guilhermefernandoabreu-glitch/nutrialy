@@ -4,9 +4,9 @@ import { ArrowRight, Wheat, Droplets, Bean, Beef } from 'lucide-react'
 import { FARINHAS, GRAOS } from '../data.js'
 
 const TABS = [
-  { id: 'farinhas', label: 'Farinhas de Soja', short: 'Farinhas', icon: Wheat, count: 6 },
+  { id: 'farinhas', label: 'Farinhas de Soja', short: 'Farinhas', icon: Wheat, count: 5 },
   { id: 'extratos', label: 'Extratos de Soja', short: 'Extratos', icon: Droplets, count: 16 },
-  { id: 'graos', label: 'Soja em Grãos', short: 'Grãos', icon: Bean, count: 3 },
+  { id: 'graos', label: 'Soja em Grãos', short: 'Grãos', icon: Bean, count: 2 },
   { id: 'animal', label: 'Nutrição Animal', short: 'Animal', icon: Beef, count: 1 },
 ]
 
