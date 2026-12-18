@@ -13,9 +13,9 @@ import { Institucional, Certificados, NutricaoHumana, NutricaoAnimal } from './c
 import { CONTACT, waLink } from './data.js'
 
 export default function App() {
-  // "Cotar" nos produtos abre o WhatsApp jÃ¡ com o nome do produto
+  // "Cotar" nos produtos abre o WhatsApp já com o nome do produto
   const onQuote = (product) => {
-    window.open(waLink(`OlÃ¡, gostaria de uma cotaÃ§Ã£o de: ${product}.`), '_blank', 'noopener')
+    window.open(waLink(`Olá, gostaria de uma cotação de: ${product}.`), '_blank', 'noopener')
   }
 
   return (
